@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test persistent-state upgrade
         uses: Sam-Hui-dot/upgradeproof@7ec473b9f4643c17615555ce757bc040aad968f4 # v0.1.0
         with:
@@ -25,7 +25,7 @@ jobs:
         run: python3 -c 'import glob,json; p=glob.glob(".upgradeproof/*/report.json"); assert p; r=json.load(open(p[-1])); assert r["overall_status"] == "passed"'
       - name: Upload upgrade evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: savvy-upgradeproof-report
           path: .upgradeproof/
