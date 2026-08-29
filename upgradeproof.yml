@@ -1,0 +1,33 @@
+version: 2
+
+compose:
+  file: docker-compose.upgrade.yml
+
+paths:
+  - name: stable-to-current
+    from:
+      env:
+        SAVVY_TAG: 1.2.3
+    to:
+      env:
+        SAVVY_TAG: current
+      build:
+        services:
+          - app
+        tag_env: SAVVY_TAG
+
+health:
+  type: http
+  url: http://127.0.0.1:18081/readyz
+  timeout: 180s
+  interval: 2s
+
+seed:
+  command: ./upgrade-tests/seed.sh
+  timeout: 60s
+
+verify:
+  checks:
+    - name: finance-state-and-migrations-preserved
+      command: ./upgrade-tests/verify.sh
+      timeout: 60s

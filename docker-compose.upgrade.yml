@@ -1,0 +1,14 @@
+services:
+  app:
+    image: truenormis/savvy:${SAVVY_TAG}
+    build:
+      context: .
+      args:
+        APP_VERSION: ${SAVVY_TAG}
+    ports:
+      - "18081:80"
+    volumes:
+      - data:/data
+
+volumes:
+  data:
